@@ -1,0 +1,170 @@
+﻿/* ------------------------------------ */
+/* 1. Variables CSS (Modo Claro/Oscuro) */
+/* ------------------------------------ */
+
+:root {
+    /* Colores Primarios */
+    --primary-color: #007bff; /* Azul de Bootstrap */
+    /* Modo Claro (Valores por defecto) */
+    --bg-light: #f8f9fa; /* Gris muy claro */
+    --text-light: #212529; /* Gris oscuro, casi negro */
+    /* Modo Oscuro (se usa como color final de texto/fondo oscuro) */
+    --bg-dark: #343a40; /* Gris oscuro */
+    --text-dark: #f8f9fa; /* Gris muy claro, para texto */
+    /* Transición suave */
+    --transition-speed: 0.3s ease;
+}
+
+/* ------------------------------------ */
+/* 2. Estilos Globales y Transición */
+/* ------------------------------------ */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+/* Asegurar focus para accesibilidad */
+:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+
+/* ------------------------------------ */
+/* 3. Modo Oscuro Overrides (PRECISOS) */
+/* ------------------------------------ */
+
+body.dark {
+    /* Aplicar los colores base del modo oscuro */
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+    /* Sobrescribir las variables LIGHT para que usen los valores DARK */
+    --bg-light: #343a40;
+    --text-light: #f8f9fa;
+}
+
+    /* 3.1 Overrides para Componentes de Bootstrap (Forzar fondos y textos) */
+
+    /* Fondos y Navbar */
+    body.dark .bg-light {
+        background: var(--bg-dark) !important;
+    }
+
+    body.dark .navbar {
+        background: var(--bg-dark) !important;
+    }
+
+    /* Texto e Iconos en Navbar y Body */
+    body.dark .navbar-brand,
+    body.dark .nav-link,
+    body.dark i {
+        color: var(--text-dark) !important;
+    }
+
+    /* Tarjetas (Cards) */
+    body.dark .card {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+        border-color: var(--primary-color) !important;
+    }
+
+    /* Clases específicas de texto de Bootstrap (ej. text-dark) */
+    body.dark .text-dark {
+        color: var(--text-light) !important; /* Forzar a ser CLARO en fondo oscuro */
+    }
+
+    /* Ajuste específico para el icono de GitHub que usa text-dark */
+    body.dark .social-icon .fa-github {
+        color: var(--text-dark) !important;
+    }
+
+
+/* ------------------------------------ */
+/* 4. Estilos de Secciones Específicas */
+/* ------------------------------------ */
+
+/* Hero Section (Homepage) - Gradiente Animado */
+.hero-section {
+    position: relative;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: white; /* Asegurar texto blanco sobre gradiente */
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.profile-img {
+    border: 5px solid white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Proyectos: Hover y Animación Heartbeat */
+.project-card, .experience-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color var(--transition-speed);
+}
+
+    .project-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+.project-card {
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1.0);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1.0);
+    }
+}
+
+/* Imagen de las tarjetas de proyecto */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+
+/* ------------------------------------ */
+/* 5. Media Query para Responsiveness */
+/* ------------------------------------ */
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 56px;
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .display-3 {
+        font-size: 2.5rem;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+}
